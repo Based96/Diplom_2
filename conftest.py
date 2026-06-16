@@ -29,3 +29,16 @@ def created_user(unique_user_data):
     # Удаляем пользователя после теста
     if access_token:
         ApiClient.delete_user(access_token)
+
+@pytest.fixture
+def auth_token(created_user):
+    #Возвращает токен авторизованного пользователя.
+    return created_user["access_token"]
+
+
+@pytest.fixture
+def ingredient_hashes():
+    #Получает список хешей ингредиентов для создания заказа.
+    response = ApiClient.get_ingredients()
+    ingredients = response.json().get("data", [])
+    return [ing["_id"] for ing in ingredients[:2]]  # берём первые два
